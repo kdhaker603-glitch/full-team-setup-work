@@ -718,6 +718,7 @@
 
         const translationCache = {};
         let currentLang = "hi";
+        let renderedButtons = [];
 
         function findLanguageMeta(rawCode) {
             if (!rawCode) return null;
@@ -825,53 +826,60 @@
             return btn.url || "#";
         }
 
-        // --- पेज और बटन्स रेंडरिंग ---
-        document.getElementById("cover-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.coverPhoto;
-        document.getElementById("cover-link").href = PROFILE_CONFIG.coverUrl;
-
-        document.getElementById("dp-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.dpPhoto;
-        document.getElementById("dp-link").href = PROFILE_CONFIG.dpUrl;
-
         const buttonsContainer = document.getElementById("buttons-list");
-        const renderedButtons = [];
 
-        PROFILE_CONFIG.buttons.forEach((btn) => {
-            const a = document.createElement("a");
-            a.href = resolveButtonUrl(btn);
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.className = "link-btn" + (btn.highlight ? " highlight" : "");
+        // --- पेज और बटन्स रेंडरिंग ---
+        function renderProfileView() {
+            document.getElementById("user-name").textContent = PROFILE_CONFIG.name;
+            document.getElementById("user-bio").textContent = PROFILE_CONFIG.bio;
 
-            a.addEventListener("click", () => {
+            document.getElementById("cover-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.coverPhoto;
+            document.getElementById("cover-link").href = PROFILE_CONFIG.coverUrl;
+
+            document.getElementById("dp-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.dpPhoto;
+            document.getElementById("dp-link").href = PROFILE_CONFIG.dpUrl;
+
+            buttonsContainer.innerHTML = "";
+            renderedButtons = [];
+
+            PROFILE_CONFIG.buttons.forEach((btn) => {
+                const a = document.createElement("a");
                 a.href = resolveButtonUrl(btn);
-            });
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = "link-btn" + (btn.highlight ? " highlight" : "");
 
-            const imgPath = PROFILE_CONFIG.imageFolder + btn.image;
+                a.addEventListener("click", () => {
+                    a.href = resolveButtonUrl(btn);
+                });
 
-            a.innerHTML = `
-                <div class="btn-left">
-                    <img src="${imgPath}" alt="${btn.title}" class="btn-thumb" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="btn-fallback-icon" style="display: none;">
-                        <i class="fas fa-fire"></i>
+                const imgPath = PROFILE_CONFIG.imageFolder + btn.image;
+
+                a.innerHTML = `
+                    <div class="btn-left">
+                        <img src="${imgPath}" alt="${btn.title}" class="btn-thumb" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="btn-fallback-icon" style="display: none;">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">${btn.title}</span>
+                            ${btn.subtitle ? `<span class="btn-subtitle">${btn.subtitle}</span>` : ''}
+                        </div>
                     </div>
-                    <div class="btn-text-group">
-                        <span class="btn-title">${btn.title}</span>
-                        ${btn.subtitle ? `<span class="btn-subtitle">${btn.subtitle}</span>` : ''}
+                    <div class="btn-arrow">
+                        <i class="fas fa-chevron-right"></i>
                     </div>
-                </div>
-                <div class="btn-arrow">
-                    <i class="fas fa-chevron-right"></i>
-                </div>
-            `;
+                `;
 
-            buttonsContainer.appendChild(a);
-            renderedButtons.push({
-                config: btn,
-                titleEl: a.querySelector(".btn-title"),
-                subtitleEl: a.querySelector(".btn-subtitle")
+                buttonsContainer.appendChild(a);
+                renderedButtons.push({
+                    config: btn,
+                    titleEl: a.querySelector(".btn-title"),
+                    subtitleEl: a.querySelector(".btn-subtitle")
+                });
             });
-        });
+        }
 
         // --- लैंग्वेज मेनू, सर्च और तेज़ पैरेलल अनुवाद ---
         const langToggle = document.getElementById("vip-lang-toggle");
@@ -987,8 +995,21 @@
 
         renderLanguageList("");
 
-        // पेज शुरू होते ही तेज़ी से भाषा डिटेक्ट करके लागू करें
+        // --- config.json लोडर (एडमिन पैनल से अपडेट होने वाली सेटिंग्स पढ़ने के लिए) ---
+        async function loadRemoteConfigIfExists() {
+            try {
+                const res = await fetch("./config.json?t=" + Date.now());
+                if (res.ok) {
+                    const remoteCfg = await res.json();
+                    Object.assign(PROFILE_CONFIG, remoteCfg);
+                }
+            } catch (_) {}
+        }
+
+        // पेज शुरू होते ही config.json व तेज़ी से भाषा डिटेक्ट करके लागू करें
         (async () => {
+            await loadRemoteConfigIfExists();
+            renderProfileView();
             const detected = await detectUserLanguage();
             await applyLanguage(detected, false);
         })();
