@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Link & Button Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #09090b;
+            color: #f4f4f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #121217;
+            border: 1px solid rgba(255,255,255,0.09);
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+        }
+
+        .top-bar h1 {
+            font-size: 19px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-bar h1 i {
+            color: #ff0055;
+        }
+
+        .badge-pill {
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 0, 85, 0.16);
+            border: 1px solid rgba(255, 0, 85, 0.45);
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #121217;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-size: 11.5px;
+            color: #a1a1aa;
+            font-weight: 500;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.13);
+            background: #09090d;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .field input:focus, .field select:focus {
+            border-color: #ff0055;
+        }
+
+        .folder-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .folder-bar .field {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .btn {
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0055, #ff5e00);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.14);
+            color: #fff;
+        }
+
+        .btn-success {
+            background: #00b86b;
+            color: #06130d;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 11.5px;
+        }
+
+        .button-item {
+            background: #0c0c11;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+
+        .button-item-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .button-num {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #ff5e00;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .actions-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .status-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            display: none;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .status-box.show {
+            display: block;
+        }
+
+        .status-box.ok {
+            border-color: rgba(0, 230, 118, 0.5);
+            color: #86efac;
+        }
+
+        .status-box.err {
+            border-color: rgba(248, 113, 113, 0.5);
+            color: #fca5a5;
+        }
+
+        .checkbox-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #d4d4d8;
+            cursor: pointer;
+        }
+
+        pre.json-preview {
+            margin-top: 12px;
+            background: #07070a;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 11.5px;
+            color: #a1a1aa;
+            max-height: 240px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1><i class="fas fa-sliders-h"></i> Team Folder Admin Panel</h1>
+            <span class="badge-pill" id="active-folder-badge">Folder: karan</span>
+        </div>
+
+        <!-- 1. GitHub Connection Settings -->
+        <div class="card">
+            <div class="card-title"><i class="fab fa-github"></i> GitHub Repo Connection</div>
+            <div class="grid-3">
+                <div class="field">
+                    <label>GitHub Username / Owner</label>
+                    <input type="text" id="gh-owner" placeholder="e.g. kundan-dev">
+                </div>
+                <div class="field">
+                    <label>Repository Name</label>
+                    <input type="text" id="gh-repo" value="Full Team Setup Work">
+                </div>
+                <div class="field">
+                    <label>Branch</label>
+                    <input type="text" id="gh-branch" value="main">
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top: 12px;">
+                <div class="field">
+                    <label>GitHub Personal Access Token (repo write access)</label>
+                    <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx">
+                </div>
+                <div class="field">
+                    <label>Config File Name inside Folder</label>
+                    <input type="text" id="gh-file" value="config.json">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Folder Search / Select -->
+        <div class="card">
+            <div class="card-title"><i class="fas fa-folder-open"></i> Search & Load Member Folder</div>
+            <div class="folder-bar">
+                <div class="field">
+                    <label>Quick Select Known Folder</label>
+                    <select id="folder-quick-select">
+                        <option value="">-- Choose Member --</option>
+                        <option value="karan">karan</option>
+                        <option value="naveen">naveen</option>
+                        <option value="rohit">rohit</option>
+                        <option value="satish">satish</option>
+                        <option value="umesh">umesh</option>
+                        <option value="kundan">kundan</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Or Type / Search Folder Name</label>
+                    <input type="text" id="folder-name-input" value="karan" placeholder="Type folder name (e.g. karan)">
+                </div>
+                <button type="button" class="btn btn-secondary" id="btn-load-folder">
+                    <i class="fas fa-download"></i> Load from GitHub
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Profile & Slot Timings -->
+        <div class="card">
+            <div class="card-title"><i class="fas fa-clock"></i> Profile & Time Slot Timings (24h HH:MM)</div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>Profile Name</label>
+                    <input type="text" id="cfg-name">
+                </div>
+                <div class="field">
+                    <label>Profile Bio</label>
+                    <input type="text" id="cfg-bio">
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top: 12px;">
+                <div class="field">
+                    <label>Cover Ad URL</label>
+                    <input type="text" id="cfg-cover-url">
+                </div>
+                <div class="field">
+                    <label>DP Ad URL</label>
+                    <input type="text" id="cfg-dp-url">
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 14px;" id="slots-editor"></div>
+        </div>
+
+        <!-- 4. Dynamic Buttons & Multi-Links -->
+        <div class="card">
+            <div class="card-title" style="justify-content: space-between;">
+                <span><i class="fas fa-mouse-pointer"></i> Buttons & Links Manager</span>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-button">
+                    <i class="fas fa-plus"></i> Add New Button
+                </button>
+            </div>
+            <div id="buttons-editor"></div>
+        </div>
+
+        <!-- 5. Save & Export Actions -->
+        <div class="card">
+            <div class="actions-footer">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button type="button" class="btn btn-success" id="btn-save-github">
+                        <i class="fas fa-cloud-upload-alt"></i> Save to GitHub
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-copy-json">
+                        <i class="fas fa-copy"></i> Copy JSON
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-download-json">
+                        <i class="fas fa-file-download"></i> Download config.json
+                    </button>
+                </div>
+                <span style="font-size: 11.5px; color: #71717a;" id="sha-indicator">File SHA: not loaded</span>
+            </div>
+
+            <div class="status-box" id="status-box"></div>
+            <pre class="json-preview" id="json-preview"></pre>
+        </div>
+    </div>
+
+    <script>
+        let currentFileSha = null;
+
+        let state = {
+            name: "Riya Sharma VIP",
+            bio: "Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",
+            imageFolder: "images/",
+            coverPhoto: "bg.jpg",
+            dpPhoto: "dp.jpg",
+            coverUrl: "https://example.com/cover-ad-link",
+            dpUrl: "https://example.com/dp-ad-link",
+            timeSchedule: [
+                { label: "Link 1 Time", start: "03:00", end: "05:00", linkIndex: 0 },
+                { label: "Link 2 Time", start: "05:00", end: "18:00", linkIndex: 1 },
+                { label: "Link 3 Time", start: "18:00", end: "03:00", linkIndex: 2 }
+            ],
+            buttons: [
+                {
+                    title: "Watch Full Private Video 🔥",
+                    subtitle: "Direct HD Access • Free Entry",
+                    links: ["https://hai8g.com/4/9343270", "https://t.me/+_I6OPu701Pk0ZGY1", "https://t.me/+tFkh6dOEHtYyMTQ1"],
+                    image: "1.jpg",
+                    highlight: true
+                },
+                {
+                    title: "Live Video Chat With Me 💋",
+                    subtitle: "Online Now • Tap to Join",
+                    links: ["https://hai8g.com/4/9343270", "https://t.me/+_I6OPu701Pk0ZGY1", "https://t.me/+SIWxI99yFRI0ZTU1"],
+                    image: "2.jpg",
+                    highlight: false
+                },
+                {
+                    title: "My Secret Telegram Channel 🔞",
+                    subtitle: "Daily New Uploads",
+                    links: ["https://hai8g.com/4/9343270", "https://t.me/+_I6OPu701Pk0ZGY1", "https://t.me/+Q0XHlkStk00xNGVl"],
+                    image: "3.jpg",
+                    highlight: false
+                },
+                {
+                    title: "Exclusive Photo Album 📸",
+                    subtitle: "Uncensored Collection",
+                    links: ["https://hai8g.com/4/9343270", "https://t.me/+_I6OPu701Pk0ZGY1", "https://t.me/+nFOV9grFT61hZGNl"],
+                    image: "4.jpg",
+                    highlight: false
+                },
+                {
+                    title: "Special VIP Offer 💎",
+                    subtitle: "Limited Time Access",
+                    links: ["https://hai8g.com/4/9343270", "https://t.me/+_I6OPu701Pk0ZGY1", "https://t.me/+_I6OPu701Pk0ZGY1"],
+                    image: "5.jpg",
+                    highlight: false
+                }
+            ]
+        };
+
+        const el = {
+            owner: document.getElementById("gh-owner"),
+            repo: document.getElementById("gh-repo"),
+            branch: document.getElementById("gh-branch"),
+            token: document.getElementById("gh-token"),
+            file: document.getElementById("gh-file"),
+            quickSelect: document.getElementById("folder-quick-select"),
+            folderInput: document.getElementById("folder-name-input"),
+            badge: document.getElementById("active-folder-badge"),
+            name: document.getElementById("cfg-name"),
+            bio: document.getElementById("cfg-bio"),
+            coverUrl: document.getElementById("cfg-cover-url"),
+            dpUrl: document.getElementById("cfg-dp-url"),
+            slotsEditor: document.getElementById("slots-editor"),
+            buttonsEditor: document.getElementById("buttons-editor"),
+            jsonPreview: document.getElementById("json-preview"),
+            statusBox: document.getElementById("status-box"),
+            shaIndicator: document.getElementById("sha-indicator")
+        };
+
+        function setStatus(msg, type = "") {
+            el.statusBox.textContent = msg;
+            el.statusBox.className = "status-box show" + (type ? " " + type : "");
+        }
+
+        function saveGhSettingsLocal() {
+            localStorage.setItem("vip_admin_gh", JSON.stringify({
+                owner: el.owner.value.trim(),
+                repo: el.repo.value.trim(),
+                branch: el.branch.value.trim(),
+                token: el.token.value,
+                file: el.file.value.trim() || "config.json"
+            }));
+        }
+
+        function loadGhSettingsLocal() {
+            try {
+                const raw = localStorage.getItem("vip_admin_gh");
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (d.owner) el.owner.value = d.owner;
+                if (d.repo) el.repo.value = d.repo;
+                if (d.branch) el.branch.value = d.branch;
+                if (d.token) el.token.value = d.token;
+                if (d.file) el.file.value = d.file;
+            } catch (_) {}
+        }
+
+        function getTargetPath() {
+            const folder = (el.folderInput.value || "karan").trim().replace(/^\/+|\/+$/g, "");
+            const fileName = (el.file.value || "config.json").trim().replace(/^\/+/g, "");
+            el.badge.textContent = "Folder: " + folder;
+            return `${folder}/${fileName}`;
+        }
+
+        function buildExportConfig() {
+            return {
+                name: state.name,
+                bio: state.bio,
+                imageFolder: state.imageFolder,
+                coverPhoto: state.coverPhoto,
+                dpPhoto: state.dpPhoto,
+                coverUrl: state.coverUrl,
+                dpUrl: state.dpUrl,
+                timeSchedule: state.timeSchedule,
+                buttons: state.buttons
+            };
+        }
+
+        function refreshPreview() {
+            el.jsonPreview.textContent = JSON.stringify(buildExportConfig(), null, 2);
+        }
+
+        function renderSlots() {
+            el.slotsEditor.innerHTML = "";
+            state.timeSchedule.forEach((slot, idx) => {
+                const box = document.createElement("div");
+                box.className = "button-item";
+                box.style.marginBottom = "0";
+                box.innerHTML = `
+                    <div style="font-size:12.5px;font-weight:600;color:#fff;margin-bottom:8px;">
+                        Slot ${idx + 1} → Link #${slot.linkIndex + 1}
+                    </div>
+                    <div class="field" style="margin-bottom:8px;">
+                        <label>Start (HH:MM)</label>
+                        <input type="text" value="${slot.start}" data-slot="${idx}" data-prop="start">
+                    </div>
+                    <div class="field" style="margin-bottom:8px;">
+                        <label>End (HH:MM)</label>
+                        <input type="text" value="${slot.end}" data-slot="${idx}" data-prop="end">
+                    </div>
+                    <div class="field">
+                        <label>Active Link Index (0=Link 1, 1=Link 2, 2=Link 3)</label>
+                        <select data-slot="${idx}" data-prop="linkIndex">
+                            <option value="0" ${slot.linkIndex === 0 ? "selected" : ""}>Link 1 (Index 0)</option>
+                            <option value="1" ${slot.linkIndex === 1 ? "selected" : ""}>Link 2 (Index 1)</option>
+                            <option value="2" ${slot.linkIndex === 2 ? "selected" : ""}>Link 3 (Index 2)</option>
+                        </select>
+                    </div>
+                `;
+                el.slotsEditor.appendChild(box);
+            });
+
+            el.slotsEditor.querySelectorAll("input, select").forEach((inp) => {
+                inp.addEventListener("input", () => {
+                    const sIdx = Number(inp.dataset.slot);
+                    const prop = inp.dataset.prop;
+                    state.timeSchedule[sIdx][prop] = prop === "linkIndex" ? Number(inp.value) : inp.value.trim();
+                    refreshPreview();
+                });
+            });
+        }
+
+        function renderButtons() {
+            el.buttonsEditor.innerHTML = "";
+            state.buttons.forEach((btn, bIdx) => {
+                const linksArr = Array.isArray(btn.links) && btn.links.length ? btn.links : ["", "", ""];
+                const item = document.createElement("div");
+                item.className = "button-item";
+
+                const linkInputsHtml = linksArr.map((url, lIdx) => `
+                    <div class="field">
+                        <label>Link ${lIdx + 1} URL</label>
+                        <input type="text" value="${url || ""}" data-b="${bIdx}" data-l="${lIdx}" class="link-input" placeholder="https://...">
+                    </div>
+                `).join("");
+
+                item.innerHTML = `
+                    <div class="button-item-header">
+                        <span class="button-num">Button #${bIdx + 1}</span>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <label class="checkbox-inline">
+                                <input type="checkbox" ${btn.highlight ? "checked" : ""} data-b="${bIdx}" class="hl-check">
+                                Highlight Glow
+                            </label>
+                            <button type="button" class="btn btn-secondary btn-sm add-link-btn" data-b="${bIdx}">
+                                <i class="fas fa-plus"></i> +Link
+                            </button>
+                            <button type="button" class="btn btn-danger btn-sm del-btn" data-b="${bIdx}">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label>Button Title</label>
+                            <input type="text" value="${btn.title || ""}" data-b="${bIdx}" data-field="title" class="btn-meta">
+                        </div>
+                        <div class="field">
+                            <label>Subtitle</label>
+                            <input type="text" value="${btn.subtitle || ""}" data-b="${bIdx}" data-field="subtitle" class="btn-meta">
+                        </div>
+                        <div class="field">
+                            <label>Image File (inside images/)</label>
+                            <input type="text" value="${btn.image || (bIdx + 1) + ".jpg"}" data-b="${bIdx}" data-field="image" class="btn-meta">
+                        </div>
+                    </div>
+                    <div class="links-grid">${linkInputsHtml}</div>
+                `;
+                el.buttonsEditor.appendChild(item);
+            });
+
+            el.buttonsEditor.querySelectorAll(".btn-meta").forEach((inp) => {
+                inp.addEventListener("input", () => {
+                    const bIdx = Number(inp.dataset.b);
+                    state.buttons[bIdx][inp.dataset.field] = inp.value;
+                    refreshPreview();
+                });
+            });
+
+            el.buttonsEditor.querySelectorAll(".hl-check").forEach((chk) => {
+                chk.addEventListener("change", () => {
+                    const bIdx = Number(chk.dataset.b);
+                    state.buttons[bIdx].highlight = chk.checked;
+                    refreshPreview();
+                });
+            });
+
+            el.buttonsEditor.querySelectorAll(".link-input").forEach((inp) => {
+                inp.addEventListener("input", () => {
+                    const bIdx = Number(inp.dataset.b);
+                    const lIdx = Number(inp.dataset.l);
+                    state.buttons[bIdx].links[lIdx] = inp.value.trim();
+                    refreshPreview();
+                });
+            });
+
+            el.buttonsEditor.querySelectorAll(".add-link-btn").forEach((btnEl) => {
+                btnEl.addEventListener("click", () => {
+                    const bIdx = Number(btnEl.dataset.b);
+                    if (!Array.isArray(state.buttons[bIdx].links)) state.buttons[bIdx].links = [];
+                    state.buttons[bIdx].links.push("");
+                    renderButtons();
+                    refreshPreview();
+                });
+            });
+
+            el.buttonsEditor.querySelectorAll(".del-btn").forEach((btnEl) => {
+                btnEl.addEventListener("click", () => {
+                    const bIdx = Number(btnEl.dataset.b);
+                    state.buttons.splice(bIdx, 1);
+                    renderButtons();
+                    refreshPreview();
+                });
+            });
+        }
+
+        function syncFormFromState() {
+            el.name.value = state.name || "";
+            el.bio.value = state.bio || "";
+            el.coverUrl.value = state.coverUrl || "";
+            el.dpUrl.value = state.dpUrl || "";
+            renderSlots();
+            renderButtons();
+            refreshPreview();
+        }
+
+        function encodeBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        function decodeBase64Utf8(b64) {
+            const bin = atob(b64.replace(/\n/g, ""));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+
+        async function loadFromGitHub() {
+            saveGhSettingsLocal();
+            const owner = el.owner.value.trim();
+            const repo = el.repo.value.trim();
+            const branch = el.branch.value.trim() || "main";
+            const token = el.token.value.trim();
+            const path = getTargetPath();
+
+            if (!owner || !repo) {
+                setStatus("कृपया GitHub Username/Owner और Repository Name भरें।", "err");
+                return;
+            }
+
+            setStatus("GitHub से कॉन्फ़िग लोड हो रही है...");
+            const headers = { Accept: "application/vnd.github+json" };
+            if (token) headers.Authorization = `Bearer ${token}`;
+
+            try {
+                const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}`;
+                const res = await fetch(url, { headers });
+                if (res.status === 404) {
+                    currentFileSha = null;
+                    el.shaIndicator.textContent = "File SHA: new file";
+                    setStatus(`${path} अभी मौजूद नहीं है। Save to GitHub दबाने पर नई फाइल बन जाएगी।`, "ok");
+                    return;
+                }
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${res.status}`);
+                }
+                const data = await res.json();
+                currentFileSha = data.sha || null;
+                el.shaIndicator.textContent = `File SHA: ${currentFileSha ? currentFileSha.slice(0, 8) : "none"}`;
+                const parsed = JSON.parse(decodeBase64Utf8(data.content));
+                state = { ...state, ...parsed };
+                syncFormFromState();
+                setStatus(`${path} सफलतापूर्वक लोड हो गया।`, "ok");
+            } catch (err) {
+                setStatus("लोड करने में समस्या: " + err.message, "err");
+            }
+        }
+
+        async function saveToGitHub() {
+            saveGhSettingsLocal();
+            const owner = el.owner.value.trim();
+            const repo = el.repo.value.trim();
+            const branch = el.branch.value.trim() || "main";
+            const token = el.token.value.trim();
+            const path = getTargetPath();
+
+            if (!owner || !repo || !token) {
+                setStatus("GitHub पर सेव करने के लिए Owner, Repo और Token ज़रूरी है।", "err");
+                return;
+            }
+
+            setStatus("GitHub पर अपडेट भेजा जा रहा है...");
+            const contentStr = JSON.stringify(buildExportConfig(), null, 2);
+            const body = {
+                message: `Update ${path} via Admin Panel`,
+                content: encodeBase64Utf8(contentStr),
+                branch
+            };
+            if (currentFileSha) body.sha = currentFileSha;
+
+            try {
+                const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+                const res = await fetch(url, {
+                    method: "PUT",
+                    headers: {
+                        Accept: "application/vnd.github+json",
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.message || `HTTP ${res.status}`);
+                }
+                currentFileSha = data.content && data.content.sha ? data.content.sha : currentFileSha;
+                el.shaIndicator.textContent = `File SHA: ${currentFileSha ? currentFileSha.slice(0, 8) : "updated"}`;
+                setStatus(`सफल! ${path} GitHub पर अपडेट हो गया है।`, "ok");
+            } catch (err) {
+                setStatus("सेव करने में समस्या: " + err.message, "err");
+            }
+        }
+
+        [el.name, el.bio, el.coverUrl, el.dpUrl].forEach((inp) => {
+            inp.addEventListener("input", () => {
+                state.name = el.name.value;
+                state.bio = el.bio.value;
+                state.coverUrl = el.coverUrl.value.trim();
+                state.dpUrl = el.dpUrl.value.trim();
+                refreshPreview();
+            });
+        });
+
+        el.quickSelect.addEventListener("change", () => {
+            if (el.quickSelect.value) {
+                el.folderInput.value = el.quickSelect.value;
+                getTargetPath();
+            }
+        });
+
+        el.folderInput.addEventListener("input", () => {
+            getTargetPath();
+        });
+
+        document.getElementById("btn-add-button").addEventListener("click", () => {
+            const nextNum = state.buttons.length + 1;
+            state.buttons.push({
+                title: `New Button ${nextNum}`,
+                subtitle: "Tap to Open",
+                links: ["https://example.com/1", "https://example.com/2", "https://example.com/3"],
+                image: `${nextNum}.jpg`,
+                highlight: false
+            });
+            renderButtons();
+            refreshPreview();
+        });
+
+        document.getElementById("btn-load-folder").addEventListener("click", loadFromGitHub);
+        document.getElementById("btn-save-github").addEventListener("click", saveToGitHub);
+
+        document.getElementById("btn-copy-json").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(JSON.stringify(buildExportConfig(), null, 2));
+                setStatus("JSON क्लिपबोर्ड पर कॉपी हो गया है।", "ok");
+            } catch (_) {
+                setStatus("कॉपी नहीं हो सका; नीचे प्रीव्यू से मैन्युअली कॉपी करें।", "err");
+            }
+        });
+
+        document.getElementById("btn-download-json").addEventListener("click", () => {
+            const blob = new Blob([JSON.stringify(buildExportConfig(), null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = el.file.value.trim() || "config.json";
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        loadGhSettingsLocal();
+        getTargetPath();
+        syncFormFromState();
+    </script>
+</body>
+</html>
