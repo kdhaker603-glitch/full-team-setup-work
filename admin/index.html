@@ -426,35 +426,55 @@
                 {
                     title: "Watch Full Private Video 🔥",
                     subtitle: "Direct HD Access • Free Entry",
-                    links: ["", "", ""],
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+_I6OPu701Pk0ZGY1",
+                        "https://t.me/+tFkh6dOEHtYyMTQ1"
+                    ],
                     image: "1.jpg",
                     highlight: true
                 },
                 {
                     title: "Live Video Chat With Me 💋",
                     subtitle: "Online Now • Tap to Join",
-                    links: ["", "", ""],
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+_I6OPu701Pk0ZGY1",
+                        "https://t.me/+SIWxI99yFRI0ZTU1"
+                    ],
                     image: "2.jpg",
                     highlight: false
                 },
                 {
                     title: "My Secret Telegram Channel 🔞",
                     subtitle: "Daily New Uploads",
-                    links: ["", "", ""],
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+_I6OPu701Pk0ZGY1",
+                        "https://t.me/+Q0XHlkStk00xNGVl"
+                    ],
                     image: "3.jpg",
                     highlight: false
                 },
                 {
                     title: "Exclusive Photo Album 📸",
                     subtitle: "Uncensored Collection",
-                    links: ["", "", ""],
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+_I6OPu701Pk0ZGY1",
+                        "https://t.me/+nFOV9grFT61hZGNl"
+                    ],
                     image: "4.jpg",
                     highlight: false
                 },
                 {
                     title: "Special VIP Offer 💎",
                     subtitle: "Limited Time Access",
-                    links: ["", "", ""],
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+_I6OPu701Pk0ZGY1",
+                        "https://t.me/+_I6OPu701Pk0ZGY1"
+                    ],
                     image: "5.jpg",
                     highlight: false
                 }
@@ -467,8 +487,8 @@
             imageFolder: "images/",
             coverPhoto: "bg.jpg",
             dpPhoto: "dp.jpg",
-            coverUrl: "",
-            dpUrl: "",
+            coverUrl: "https://example.com/cover-ad-link",
+            dpUrl: "https://example.com/dp-ad-link",
             timeSchedule: [
                 { label: "Link 1 Time", start: "03:00", end: "05:00", linkIndex: 0 },
                 { label: "Link 2 Time", start: "05:00", end: "18:00", linkIndex: 1 },
@@ -539,22 +559,28 @@
         }
 
         function normalizeButtons(rawButtons) {
+            const fallback = getDefaultButtonsTemplate();
             if (!Array.isArray(rawButtons) || rawButtons.length === 0) {
-                return getDefaultButtonsTemplate();
+                return fallback;
             }
             return rawButtons.map((b, idx) => {
+                const fbLinks = (fallback[idx] && fallback[idx].links) || [
+                    "https://hai8g.com/4/9343270",
+                    "https://t.me/+_I6OPu701Pk0ZGY1",
+                    ""
+                ];
                 let links = [];
-                if (Array.isArray(b.links)) {
+                if (Array.isArray(b.links) && b.links.some(u => String(u || "").trim() !== "")) {
                     links = b.links.map(u => String(u || ""));
-                } else if (typeof b.url === "string") {
-                    links = [b.url, "", ""];
+                } else if (typeof b.url === "string" && b.url.trim() !== "") {
+                    links = [b.url, fbLinks[1] || "", fbLinks[2] || ""];
                 } else {
-                    links = ["", "", ""];
+                    links = [...fbLinks];
                 }
                 while (links.length < 3) links.push("");
                 return {
-                    title: b.title || `Button ${idx + 1}`,
-                    subtitle: b.subtitle || "",
+                    title: b.title || (fallback[idx] ? fallback[idx].title : `Button ${idx + 1}`),
+                    subtitle: b.subtitle || (fallback[idx] ? fallback[idx].subtitle : ""),
                     links,
                     image: b.image || `${idx + 1}.jpg`,
                     highlight: Boolean(b.highlight)
@@ -902,7 +928,6 @@
                     currentFileSha = null;
                     el.shaIndicator.textContent = "File SHA: new file";
 
-                    // फ़ोल्डर के index.html से मौजूदा PROFILE_CONFIG पढ़ने की कोशिश
                     let fallbackCfg = null;
                     try {
                         const htmlUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${folder}/index.html?ref=${encodeURIComponent(branch)}`;
@@ -1017,7 +1042,11 @@
             state.buttons.push({
                 title: `Button ${nextNum}`,
                 subtitle: "",
-                links: ["", "", ""],
+                links: [
+                    "https://hai8g.com/4/9343270",
+                    "https://t.me/+_I6OPu701Pk0ZGY1",
+                    ""
+                ],
                 image: `${nextNum}.jpg`,
                 highlight: false
             });
