@@ -238,7 +238,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
         .actions-footer {
@@ -421,9 +421,49 @@
         let currentFileSha = null;
         let repoFolders = [];
 
+        function getDefaultButtonsTemplate() {
+            return [
+                {
+                    title: "Watch Full Private Video 🔥",
+                    subtitle: "Direct HD Access • Free Entry",
+                    links: ["", "", ""],
+                    image: "1.jpg",
+                    highlight: true
+                },
+                {
+                    title: "Live Video Chat With Me 💋",
+                    subtitle: "Online Now • Tap to Join",
+                    links: ["", "", ""],
+                    image: "2.jpg",
+                    highlight: false
+                },
+                {
+                    title: "My Secret Telegram Channel 🔞",
+                    subtitle: "Daily New Uploads",
+                    links: ["", "", ""],
+                    image: "3.jpg",
+                    highlight: false
+                },
+                {
+                    title: "Exclusive Photo Album 📸",
+                    subtitle: "Uncensored Collection",
+                    links: ["", "", ""],
+                    image: "4.jpg",
+                    highlight: false
+                },
+                {
+                    title: "Special VIP Offer 💎",
+                    subtitle: "Limited Time Access",
+                    links: ["", "", ""],
+                    image: "5.jpg",
+                    highlight: false
+                }
+            ];
+        }
+
         let state = {
-            name: "",
-            bio: "",
+            name: "Riya Sharma VIP",
+            bio: "Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",
             imageFolder: "images/",
             coverPhoto: "bg.jpg",
             dpPhoto: "dp.jpg",
@@ -434,7 +474,7 @@
                 { label: "Link 2 Time", start: "05:00", end: "18:00", linkIndex: 1 },
                 { label: "Link 3 Time", start: "18:00", end: "03:00", linkIndex: 2 }
             ],
-            buttons: []
+            buttons: getDefaultButtonsTemplate()
         };
 
         const el = {
@@ -487,22 +527,75 @@
             } catch (_) {}
         }
 
+        function getFolderName() {
+            return (el.folderInput.value || "").trim().replace(/^\/+|\/+$/g, "");
+        }
+
         function getTargetPath() {
-            const folder = (el.folderInput.value || "").trim().replace(/^\/+|\/+$/g, "");
+            const folder = getFolderName();
             const fileName = (el.file.value || "config.json").trim().replace(/^\/+/g, "");
             el.badge.textContent = folder ? `Folder: ${folder}` : "Folder: none";
             return folder ? `${folder}/${fileName}` : "";
+        }
+
+        function normalizeButtons(rawButtons) {
+            if (!Array.isArray(rawButtons) || rawButtons.length === 0) {
+                return getDefaultButtonsTemplate();
+            }
+            return rawButtons.map((b, idx) => {
+                let links = [];
+                if (Array.isArray(b.links)) {
+                    links = b.links.map(u => String(u || ""));
+                } else if (typeof b.url === "string") {
+                    links = [b.url, "", ""];
+                } else {
+                    links = ["", "", ""];
+                }
+                while (links.length < 3) links.push("");
+                return {
+                    title: b.title || `Button ${idx + 1}`,
+                    subtitle: b.subtitle || "",
+                    links,
+                    image: b.image || `${idx + 1}.jpg`,
+                    highlight: Boolean(b.highlight)
+                };
+            });
+        }
+
+        function normalizeSlots(rawSlots) {
+            if (!Array.isArray(rawSlots) || rawSlots.length === 0) {
+                return [
+                    { label: "Link 1 Time", start: "03:00", end: "05:00", linkIndex: 0 },
+                    { label: "Link 2 Time", start: "05:00", end: "18:00", linkIndex: 1 },
+                    { label: "Link 3 Time", start: "18:00", end: "03:00", linkIndex: 2 }
+                ];
+            }
+            return rawSlots.map((s, idx) => ({
+                label: s.label || `Slot ${idx + 1}`,
+                start: s.start || "00:00",
+                end: s.end || "00:00",
+                linkIndex: Number.isInteger(s.linkIndex) ? s.linkIndex : idx
+            }));
+        }
+
+        function applyParsedConfig(parsed) {
+            state = {
+                ...state,
+                ...parsed,
+                timeSchedule: normalizeSlots(parsed.timeSchedule),
+                buttons: normalizeButtons(parsed.buttons)
+            };
         }
 
         function buildExportConfig() {
             const out = {
                 name: state.name,
                 bio: state.bio,
-                imageFolder: state.imageFolder,
-                coverPhoto: state.coverPhoto,
-                dpPhoto: state.dpPhoto,
-                coverUrl: state.coverUrl,
-                dpUrl: state.dpUrl,
+                imageFolder: state.imageFolder || "images/",
+                coverPhoto: state.coverPhoto || "bg.jpg",
+                dpPhoto: state.dpPhoto || "dp.jpg",
+                coverUrl: state.coverUrl || "",
+                dpUrl: state.dpUrl || "",
                 timeSchedule: state.timeSchedule,
                 buttons: state.buttons
             };
@@ -517,7 +610,7 @@
         }
 
         function renderFolderOptions() {
-            const active = el.folderInput.value.trim();
+            const active = getFolderName();
             el.folderSelect.innerHTML = `<option value="">-- Select Folder (${repoFolders.length}) --</option>`;
             el.folderChips.innerHTML = "";
 
@@ -705,6 +798,46 @@
             return new TextDecoder().decode(bytes);
         }
 
+        function extractProfileConfigFromHtml(htmlText) {
+            const marker = "const PROFILE_CONFIG =";
+            const startIdx = htmlText.indexOf(marker);
+            if (startIdx === -1) return null;
+            const braceStart = htmlText.indexOf("{", startIdx);
+            if (braceStart === -1) return null;
+
+            let depth = 0;
+            let inStr = null;
+            let escaped = false;
+            for (let i = braceStart; i < htmlText.length; i++) {
+                const ch = htmlText[i];
+                if (escaped) {
+                    escaped = false;
+                    continue;
+                }
+                if (ch === "\\") {
+                    escaped = true;
+                    continue;
+                }
+                if (inStr) {
+                    if (ch === inStr) inStr = null;
+                    continue;
+                }
+                if (ch === '"' || ch === "'" || ch === "`") {
+                    inStr = ch;
+                    continue;
+                }
+                if (ch === "{") depth++;
+                else if (ch === "}") {
+                    depth--;
+                    if (depth === 0) {
+                        const objLiteral = htmlText.slice(braceStart, i + 1);
+                        return Function(`"use strict"; return (${objLiteral});`)();
+                    }
+                }
+            }
+            return null;
+        }
+
         async function scanRepoFolders() {
             saveGhSettingsLocal();
             const owner = el.owner.value.trim();
@@ -749,6 +882,7 @@
             const repo = el.repo.value.trim();
             const branch = el.branch.value.trim() || "main";
             const token = el.token.value.trim();
+            const folder = getFolderName();
             const path = getTargetPath();
 
             if (!owner || !repo || !path) {
@@ -763,21 +897,45 @@
             try {
                 const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(branch)}`;
                 const res = await fetch(url, { headers });
+
                 if (res.status === 404) {
                     currentFileSha = null;
                     el.shaIndicator.textContent = "File SHA: new file";
-                    setStatus(`${path} अभी मौजूद नहीं है। यहाँ डेटा भरकर Save to GitHub दबाएं।`, "ok");
+
+                    // फ़ोल्डर के index.html से मौजूदा PROFILE_CONFIG पढ़ने की कोशिश
+                    let fallbackCfg = null;
+                    try {
+                        const htmlUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${folder}/index.html?ref=${encodeURIComponent(branch)}`;
+                        const htmlRes = await fetch(htmlUrl, { headers });
+                        if (htmlRes.ok) {
+                            const htmlData = await htmlRes.json();
+                            const htmlText = decodeBase64Utf8(htmlData.content);
+                            fallbackCfg = extractProfileConfigFromHtml(htmlText);
+                        }
+                    } catch (_) {}
+
+                    if (fallbackCfg) {
+                        applyParsedConfig(fallbackCfg);
+                        syncFormFromState();
+                        setStatus(`${path} नहीं मिला, लेकिन ${folder}/index.html से मौजूदा बटन और लिंक्स लोड हो गए हैं। एडिट करके Save to GitHub दबाएं।`, "ok");
+                    } else {
+                        state.buttons = getDefaultButtonsTemplate();
+                        syncFormFromState();
+                        setStatus(`${path} अभी मौजूद नहीं है। नीचे लिंक बॉक्स में लिंक्स भरें और Save to GitHub दबाएं।`, "ok");
+                    }
                     return;
                 }
+
                 if (!res.ok) {
                     const errData = await res.json().catch(() => ({}));
                     throw new Error(errData.message || `HTTP ${res.status}`);
                 }
+
                 const data = await res.json();
                 currentFileSha = data.sha || null;
                 el.shaIndicator.textContent = `File SHA: ${currentFileSha ? currentFileSha.slice(0, 8) : "none"}`;
                 const parsed = JSON.parse(decodeBase64Utf8(data.content));
-                state = { ...state, ...parsed };
+                applyParsedConfig(parsed);
                 syncFormFromState();
                 setStatus(`${path} सफलतापूर्वक लोड हो गया।`, "ok");
             } catch (err) {
@@ -844,7 +1002,7 @@
             el.folderInput.value = el.folderSelect.value;
             getTargetPath();
             renderFolderOptions();
-            if (el.folderInput.value.trim()) {
+            if (getFolderName()) {
                 await loadFromGitHub();
             }
         });
@@ -857,7 +1015,7 @@
         document.getElementById("btn-add-button").addEventListener("click", () => {
             const nextNum = state.buttons.length + 1;
             state.buttons.push({
-                title: "",
+                title: `Button ${nextNum}`,
                 subtitle: "",
                 links: ["", "", ""],
                 image: `${nextNum}.jpg`,
