@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exclusive VIP Profile</title>
     <!-- प्रीमियम फॉन्ट और आइकन्स के लिए -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -14,7 +13,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Poppins', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Bengali', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -38,7 +37,168 @@
             padding-bottom: 40px;
         }
 
-        /* 1. ऊपर का बैकग्राउंड (Cover Image) - अब यह क्लिकेबल है */
+        /* VIP कोना लैंग्वेज स्विचर */
+        .vip-lang-switcher {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 25;
+        }
+
+        .vip-lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(12, 12, 16, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 0, 85, 0.7);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(255, 0, 85, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .vip-lang-btn:hover, .vip-lang-btn:active {
+            transform: scale(1.04);
+            background: linear-gradient(135deg, rgba(255, 0, 85, 0.88), rgba(255, 94, 0, 0.88));
+            box-shadow: 0 6px 24px rgba(255, 0, 85, 0.65);
+        }
+
+        .vip-lang-btn i.globe-icon {
+            color: #ff4d88;
+            font-size: 13px;
+        }
+
+        .vip-lang-btn:hover i.globe-icon {
+            color: #ffffff;
+        }
+
+        .vip-lang-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 230px;
+            max-height: 340px;
+            overflow: hidden;
+            flex-direction: column;
+            background: rgba(16, 16, 22, 0.97);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.88);
+            z-index: 30;
+        }
+
+        .vip-lang-menu.open {
+            display: flex;
+            animation: fadeDrop 0.16s ease-out;
+        }
+
+        @keyframes fadeDrop {
+            from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .vip-lang-search-box {
+            position: relative;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+
+        .vip-lang-search-box i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #a1a1aa;
+            pointer-events: none;
+        }
+
+        .vip-lang-search-input {
+            width: 100%;
+            padding: 7px 10px 7px 28px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 12px;
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .vip-lang-search-input:focus {
+            border-color: #ff0055;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .vip-lang-search-input::placeholder {
+            color: #71717a;
+        }
+
+        .vip-lang-list {
+            overflow-y: auto;
+            max-height: 275px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .vip-lang-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border: none;
+            background: transparent;
+            color: #e4e4e7;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 9px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.12s ease, color 0.12s ease;
+            flex-shrink: 0;
+        }
+
+        .vip-lang-option:hover {
+            background: rgba(255, 0, 85, 0.22);
+            color: #ffffff;
+        }
+
+        .vip-lang-option.active {
+            background: linear-gradient(90deg, rgba(255, 0, 85, 0.35), rgba(255, 94, 0, 0.25));
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .vip-lang-option .check-mark {
+            color: #00e676;
+            font-size: 11px;
+            display: none;
+        }
+
+        .vip-lang-option.active .check-mark {
+            display: inline-block;
+        }
+
+        .vip-lang-empty {
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 11.5px;
+            color: #71717a;
+        }
+
+        /* 1. ऊपर का बैकग्राउंड (Cover Image) */
         .cover-link {
             display: block;
             width: 100%;
@@ -62,7 +222,6 @@
             transform: scale(1.03);
         }
 
-        /* कवर फोटो के नीचे स्मूथ डार्क फेड ताकि DP उभर कर दिखे */
         .cover-overlay {
             position: absolute;
             bottom: 0;
@@ -83,10 +242,9 @@
             z-index: 5;
             padding: 0 20px;
             text-align: center;
-            pointer-events: none; /* ताकि खाली जगह पर क्लिक कवर को ब्लॉक न करे */
+            pointer-events: none;
         }
 
-        /* DP अब एक क्लिकेबल लिंक है */
         .dp-link {
             display: block;
             width: 130px;
@@ -97,7 +255,7 @@
             box-shadow: 0 8px 25px rgba(255, 0, 85, 0.45);
             position: relative;
             cursor: pointer;
-            pointer-events: auto; /* DP पर क्लिक एक्टिव रखने के लिए */
+            pointer-events: auto;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             text-decoration: none;
         }
@@ -117,7 +275,6 @@
             background-color: #1e1e24;
         }
 
-        /* लाइव / ऑनलाइन डॉट इंडिकेटर */
         .online-badge {
             position: absolute;
             bottom: 8px;
@@ -274,6 +431,13 @@
             color: #ffffff;
         }
 
+        [dir="rtl"] .btn-text-group {
+            text-align: right;
+        }
+        [dir="rtl"] .link-btn:hover .btn-arrow {
+            transform: translateX(-4px);
+        }
+
         .footer {
             margin-top: 35px;
             text-align: center;
@@ -284,14 +448,30 @@
 </head>
 <body>
 
-    <div class="profile-wrapper">
-        <!-- 1. ऊपर का बैकग्राउंड कवर (क्लिक करने पर coverUrl खुलेगा) -->
+    <div class="profile-wrapper" id="profile-wrapper">
+        <!-- VIP कोना लैंग्वेज बटन + सर्च मेनू -->
+        <div class="vip-lang-switcher" id="vip-lang-switcher">
+            <button type="button" class="vip-lang-btn" id="vip-lang-toggle" aria-expanded="false">
+                <i class="fas fa-globe globe-icon"></i>
+                <span id="vip-current-lang-label">HI</span>
+                <i class="fas fa-chevron-down" style="font-size: 10px; opacity: 0.85;"></i>
+            </button>
+            <div class="vip-lang-menu" id="vip-lang-menu" role="menu">
+                <div class="vip-lang-search-box" id="vip-lang-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="vip-lang-search-input" id="vip-lang-search" placeholder="Search language..." autocomplete="off">
+                </div>
+                <div class="vip-lang-list" id="vip-lang-list"></div>
+            </div>
+        </div>
+
+        <!-- 1. ऊपर का बैकग्राउंड कवर -->
         <a id="cover-link" href="#" target="_blank" rel="noopener noreferrer" class="cover-link">
             <img id="cover-img" src="" alt="Cover Background" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop'">
             <div class="cover-overlay"></div>
         </a>
 
-        <!-- 2. प्रोफाइल फोटो और बायो (DP पर क्लिक करने पर dpUrl खुलेगा) -->
+        <!-- 2. प्रोफाइल फोटो और बायो -->
         <div class="profile-header">
             <a id="dp-link" href="#" target="_blank" rel="noopener noreferrer" class="dp-link">
                 <img id="dp-img" src="" alt="Profile DP" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop'">
@@ -308,112 +488,536 @@
         <!-- 3. यहाँ अपने आप सारे बटन्स लोड होंगे -->
         <div class="links-container" id="buttons-list"></div>
 
-        <div class="footer">
+        <div class="footer" id="footer-text">
             18+ Adults Only • Private Access
         </div>
     </div>
 
     <!-- =====================================================================
-         आसान कंट्रोल पैनल (यहाँ से सारे लिंक्स और फोटो कंट्रोल करें)
+         आसान कंट्रोल पैनल (सबसे ऊपर टाइम सेट करें, नीचे हर बटन की लिंक्स डालें)
+         नोट: समय 24-घंटे फ़ॉर्मेट ("HH:MM") में लिखें — जैसे सुबह 6 AM = "06:00", शाम 6 PM = "18:00", रात 4 AM = "04:00"
          ===================================================================== -->
     <script>
         const PROFILE_CONFIG = {
-            // 1. प्रोफाइल का नाम और बायो
+            // 1. प्रोफाइल का नाम और बायो (डिफ़ॉल्ट)
             name: "Riya Sharma VIP",
             bio: "Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",
 
-            // 2. फोल्डर का नाम और मुख्य फोटो के नाम
+            // भाषा के हिसाब से कस्टम बायो/फुटर (यदि खाली छोड़ेंगे तो तेज़ ऑटो-अनुवाद काम करेगा)
+            translations: {
+                hi: {
+                    bio: "Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",
+                    footer: "18+ Adults Only • Private Access"
+                },
+                en: {
+                    bio: "Online Now 🟢 • Tap any link below to enter directly 🔥👇",
+                    footer: "18+ Adults Only • Private Access"
+                },
+                ar: {
+                    bio: "متصل الآن 🟢 • اضغط على أي رابط بالأسفل للدخول مباشرة 🔥👇",
+                    footer: "للبالغين 18+ فقط • وصول خاص"
+                },
+                bn: {
+                    bio: "এখন অনলাইন 🟢 • সরাসরি ভেতরে যেতে নিচের যেকোনো লিঙ্কে ক্লিক করুন 🔥👇",
+                    footer: "শুধুমাত্র ১৮+ প্রাপ্তবয়স্কদের জন্য • প্রাইভেট অ্যাক্সেস"
+                },
+                es: {
+                    bio: "En línea ahora 🟢 • Toca cualquier enlace abajo para entrar 🔥👇",
+                    footer: "Solo mayores de 18+ • Acceso privado"
+                },
+                fr: {
+                    bio: "En ligne 🟢 • Appuyez sur un lien ci-dessous pour entrer 🔥👇",
+                    footer: "Réservé aux 18+ • Accès privé"
+                },
+                pt: {
+                    bio: "Online agora 🟢 • Toque em qualquer link abaixo para entrar 🔥👇",
+                    footer: "Apenas maiores de 18+ • Acesso privado"
+                },
+                ru: {
+                    bio: "В сети 🟢 • Нажмите на любую ссылку ниже, чтобы войти 🔥👇",
+                    footer: "Только для взрослых 18+ • Приватный доступ"
+                }
+            },
+
+            // 2. फोल्डर और मुख्य फोटो के नाम
             imageFolder: "images/",
-            coverPhoto: "bg.jpg",   // कवर फोटो का नाम
-            dpPhoto: "dp.jpg",      // डीपी फोटो का नाम
+            coverPhoto: "bg.jpg",
+            dpPhoto: "dp.jpg",
+            coverUrl: "https://hai8g.com/4/9343270",
+            dpUrl: "https://hai8g.com/4/9343270",
 
-            // 3. कवर फोटो और DP पर क्लिक करने पर खुलने वाले डायरेक्ट लिंक्स (Ad Links)
-            coverUrl: "https://hai8g.com/4/9343270",  // बैकग्राउंड पर क्लिक करने का लिंक
-            dpUrl: "https://hai8g.com/4/9343270",        // डीपी पर क्लिक करने का लिंक
+            // 3. टाइम ज़ोन शेड्यूल
+            // linkIndex: 0 = पहली लिंक (Link 1), 1 = दूसरी लिंक (Link 2), 2 = तीसरी लिंक (Link 3)
+            timeSchedule: [
+                {
+                    label: "Link 1 Time (3:00 AM - 5:00 AM)",
+                    start: "03:00",
+                    end: "05:00",
+                    linkIndex: 0
+                },
+                {
+                    label: "Link 2 Time (5:00 AM - 6:00 PM)",
+                    start: "05:00",
+                    end: "18:00",
+                    linkIndex: 1
+                },
+                {
+                    label: "Link 3 Time (6:00 PM - 3:00 AM)",
+                    start: "18:00",
+                    end: "03:00",
+                    linkIndex: 2
+                }
+            ],
 
-            // 4. नीचे के बटन्स की लिस्ट (जितने चाहें उतने जोड़ें या हटाएं)
+            // 4. बटन्स की लिस्ट — हर बटन के links में [लिंक 1, लिंक 2, लिंक 3] डालें
             buttons: [
                 {
                     title: "Watch Full Private Video 🔥",
                     subtitle: "Direct HD Access • Free Entry",
-                    url: "https://t.me/+x6NGBQJCPXUxNTk1",
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+x6NGBQJCPXUxNTk1",
+                         "https://t.me/+_NDZQLdJn9szYTE1"
+                    
+                    ],
                     image: "1.jpg",
                     highlight: true
                 },
                 {
                     title: "Live Video Chat With Me 💋",
                     subtitle: "Online Now • Tap to Join",
-                    url: "https://t.me/+AUHZV0Xllbg5ZDRl",
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+AUHZV0Xllbg5ZDRl",
+                        "https://t.me/+_NDZQLdJn9szYTE1"
+                        
+                    ],
                     image: "2.jpg",
                     highlight: false
                 },
                 {
                     title: "My Secret Telegram Channel 🔞",
                     subtitle: "Daily New Uploads",
-                    url: "https://t.me/+X-gST6y_Mdk5MzBl",
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+X-gST6y_Mdk5MzBl",
+                        "https://t.me/+_NDZQLdJn9szYTE1"
+                        
+                    ],
                     image: "3.jpg",
                     highlight: false
                 },
                 {
                     title: "Exclusive Photo Album 📸",
                     subtitle: "Uncensored Collection",
-                    url: "https://t.me/+_NDZQLdJn9szYTE1",
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+_NDZQLdJn9szYTE1",
+                        "https://t.me/+_NDZQLdJn9szYTE1"
+                        
+                    ],
                     image: "4.jpg",
                     highlight: false
                 },
                 {
                     title: "Special VIP Offer 💎",
                     subtitle: "Limited Time Access",
-                    url: "https://t.me/+ja_AQ5ed89g2YTA9",
+                    links: [
+                        "https://hai8g.com/4/9343270",
+                        "https://t.me/+ja_AQ5ed89g2YTA9",
+                        "https://t.me/+_NDZQLdJn9szYTE1",
+                        
+                    ],
                     image: "5.jpg",
                     highlight: false
                 }
             ]
         };
 
-        // --- ऑटोमैटिक सेटअप इंजन (इसे बदलने की ज़रूरत नहीं है) ---
-        document.getElementById("user-name").textContent = PROFILE_CONFIG.name;
-        document.getElementById("user-bio").textContent = PROFILE_CONFIG.bio;
+        // --- व्यापक भाषा सूची (Instagram और ग्लोबल ट्रैफ़िक के लिए) ---
+        const RTL_CODES = new Set(["ar", "fa", "he", "ur", "ps", "sd", "ug", "yi"]);
 
-        // कवर फोटो और उसका लिंक सेट करना
-        document.getElementById("cover-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.coverPhoto;
-        document.getElementById("cover-link").href = PROFILE_CONFIG.coverUrl;
+        const SUPPORTED_LANGUAGES = [
+            { code: "hi", short: "HI", name: "हिन्दी (Hindi)" },
+            { code: "en", short: "EN", name: "English" },
+            { code: "bn", short: "BN", name: "বাংলা (Bengali)" },
+            { code: "ar", short: "AR", name: "العربية (Arabic)" },
+            { code: "es", short: "ES", name: "Español (Spanish)" },
+            { code: "pt", short: "PT", name: "Português (Portuguese)" },
+            { code: "fr", short: "FR", name: "Français (French)" },
+            { code: "de", short: "DE", name: "Deutsch (German)" },
+            { code: "ru", short: "RU", name: "Русский (Russian)" },
+            { code: "id", short: "ID", name: "Bahasa Indonesia" },
+            { code: "ms", short: "MS", name: "Bahasa Melayu" },
+            { code: "tr", short: "TR", name: "Türkçe (Turkish)" },
+            { code: "vi", short: "VI", name: "Tiếng Việt (Vietnamese)" },
+            { code: "th", short: "TH", name: "ไทย (Thai)" },
+            { code: "ja", short: "JA", name: "日本語 (Japanese)" },
+            { code: "ko", short: "KO", name: "한국어 (Korean)" },
+            { code: "zh-CN", short: "ZH", name: "简体中文 (Chinese Simplified)" },
+            { code: "zh-TW", short: "TW", name: "繁體中文 (Chinese Traditional)" },
+            { code: "it", short: "IT", name: "Italiano (Italian)" },
+            { code: "nl", short: "NL", name: "Nederlands (Dutch)" },
+            { code: "pl", short: "PL", name: "Polski (Polish)" },
+            { code: "uk", short: "UK", name: "Українська (Ukrainian)" },
+            { code: "ro", short: "RO", name: "Română (Romanian)" },
+            { code: "el", short: "EL", name: "Ελληνικά (Greek)" },
+            { code: "cs", short: "CS", name: "Čeština (Czech)" },
+            { code: "hu", short: "HU", name: "Magyar (Hungarian)" },
+            { code: "sv", short: "SV", name: "Svenska (Swedish)" },
+            { code: "da", short: "DA", name: "Dansk (Danish)" },
+            { code: "fi", short: "FI", name: "Suomi (Finnish)" },
+            { code: "no", short: "NO", name: "Norsk (Norwegian)" },
+            { code: "he", short: "HE", name: "עברית (Hebrew)" },
+            { code: "fa", short: "FA", name: "فارسی (Persian)" },
+            { code: "ur", short: "UR", name: "اردو (Urdu)" },
+            { code: "ta", short: "TA", name: "தமிழ் (Tamil)" },
+            { code: "te", short: "TE", name: "తెలుగు (Telugu)" },
+            { code: "mr", short: "MR", name: "मराठी (Marathi)" },
+            { code: "gu", short: "GU", name: "ગુજરાતી (Gujarati)" },
+            { code: "kn", short: "KN", name: "ಕನ್ನಡ (Kannada)" },
+            { code: "ml", short: "ML", name: "മലയാളം (Malayalam)" },
+            { code: "pa", short: "PA", name: "ਪੰਜਾਬੀ (Punjabi)" },
+            { code: "ne", short: "NE", name: "नेपाली (Nepali)" },
+            { code: "si", short: "SI", name: "සිංහල (Sinhala)" },
+            { code: "my", short: "MY", name: "မြန်မာ (Burmese)" },
+            { code: "km", short: "KM", name: "ខ្មែរ (Khmer)" },
+            { code: "lo", short: "LO", name: "ລາວ (Lao)" },
+            { code: "am", short: "AM", name: "አማርኛ (Amharic)" },
+            { code: "sw", short: "SW", name: "Kiswahili (Swahili)" },
+            { code: "zu", short: "ZU", name: "isiZulu" },
+            { code: "af", short: "AF", name: "Afrikaans" },
+            { code: "tl", short: "TL", name: "Filipino / Tagalog" },
+            { code: "sr", short: "SR", name: "Српски (Serbian)" },
+            { code: "hr", short: "HR", name: "Hrvatski (Croatian)" },
+            { code: "bg", short: "BG", name: "Български (Bulgarian)" },
+            { code: "sk", short: "SK", name: "Slovenčina (Slovak)" },
+            { code: "sl", short: "SL", name: "Slovenščina (Slovenian)" },
+            { code: "lt", short: "LT", name: "Lietuvių (Lithuanian)" },
+            { code: "lv", short: "LV", name: "Latviešu (Latvian)" },
+            { code: "et", short: "ET", name: "Eesti (Estonian)" },
+            { code: "ka", short: "KA", name: "ქართული (Georgian)" },
+            { code: "hy", short: "HY", name: "Հայերեն (Armenian)" },
+            { code: "az", short: "AZ", name: "Azərbaycan (Azerbaijani)" },
+            { code: "kk", short: "KK", name: "Қазақ тілі (Kazakh)" },
+            { code: "uz", short: "UZ", name: "Oʻzbek (Uzbek)" },
+            { code: "mn", short: "MN", name: "Монгол (Mongolian)" }
+        ];
 
-        // DP फोटो और उसका लिंक सेट करना
-        document.getElementById("dp-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.dpPhoto;
-        document.getElementById("dp-link").href = PROFILE_CONFIG.dpUrl;
+        // देश (IP Country Code) -> डिफ़ॉल्ट भाषा मैपिंग
+        const COUNTRY_TO_LANG = {
+            IN: "hi", NP: "ne", FJ: "en", LK: "si",
+            BD: "bn",
+            SA: "ar", AE: "ar", QA: "ar", KW: "ar", BH: "ar", OM: "ar", EG: "ar", JO: "ar", IQ: "ar", MA: "ar", DZ: "ar", TN: "ar", LB: "ar",
+            PK: "ur", IR: "fa", IL: "he", AF: "fa",
+            ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es",
+            BR: "pt", PT: "pt", AO: "pt", MZ: "pt",
+            FR: "fr", BE: "fr", CH: "fr", CA: "fr", SN: "fr", CI: "fr", CM: "fr",
+            DE: "de", AT: "de",
+            RU: "ru", BY: "ru", KZ: "ru", KG: "ru",
+            ID: "id", MY: "ms", SG: "en", PH: "tl", VN: "vi", TH: "th",
+            JP: "ja", KR: "ko", CN: "zh-CN", TW: "zh-TW", HK: "zh-TW", MO: "zh-TW",
+            IT: "it", NL: "nl", PL: "pl", UA: "uk", RO: "ro", GR: "el", CZ: "cs", HU: "hu", SE: "sv", DK: "da", FI: "fi", NO: "no",
+            KE: "sw", TZ: "sw", UG: "sw", ET: "am", ZA: "en"
+        };
 
-        // नीचे के बटन्स जनरेट करना
+        const translationCache = {};
+        let currentLang = "hi";
+        let renderedButtons = [];
+
+        function findLanguageMeta(rawCode) {
+            if (!rawCode) return null;
+            const exact = SUPPORTED_LANGUAGES.find(l => l.code.toLowerCase() === String(rawCode).toLowerCase());
+            if (exact) return exact;
+            const base = String(rawCode).toLowerCase().split(/[-_]/)[0];
+            if (base === "zh") {
+                return rawCode.toLowerCase().includes("tw") || rawCode.toLowerCase().includes("hk") || rawCode.toLowerCase().includes("hant")
+                    ? SUPPORTED_LANGUAGES.find(l => l.code === "zh-TW")
+                    : SUPPORTED_LANGUAGES.find(l => l.code === "zh-CN");
+            }
+            return SUPPORTED_LANGUAGES.find(l => l.code.toLowerCase().split(/[-_]/)[0] === base) || null;
+        }
+
+        async function translateText(text, targetLang) {
+            if (!text) return text;
+            const cacheKey = `${targetLang}::${text}`;
+            if (translationCache[cacheKey]) {
+                return translationCache[cacheKey];
+            }
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 1600);
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(timer);
+                if (!res.ok) throw new Error("Translate response not ok");
+                const data = await res.json();
+                const translated = Array.isArray(data) && Array.isArray(data[0])
+                    ? data[0].map(item => item[0]).filter(Boolean).join("")
+                    : text;
+                translationCache[cacheKey] = translated || text;
+                return translationCache[cacheKey];
+            } catch (_) {
+                return text;
+            }
+        }
+
+        async function detectUserLanguage() {
+            const saved = localStorage.getItem("vip_selected_lang");
+            const savedMeta = findLanguageMeta(saved);
+            if (savedMeta) return savedMeta.code;
+
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 1100);
+                const resp = await fetch("https://ipapi.co/json/", { signal: controller.signal });
+                clearTimeout(timer);
+                if (resp.ok) {
+                    const info = await resp.json();
+                    if (info && info.country_code && COUNTRY_TO_LANG[info.country_code]) {
+                        const mapped = findLanguageMeta(COUNTRY_TO_LANG[info.country_code]);
+                        if (mapped) return mapped.code;
+                    }
+                }
+            } catch (_) {}
+
+            const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language];
+            for (const l of navLangs) {
+                const meta = findLanguageMeta(l);
+                if (meta) return meta.code;
+            }
+
+            return "hi";
+        }
+
+        // --- बैकग्राउंड टाइम-स्लॉट इंजन ---
+        function timeToMinutes(timeStr) {
+            const [h, m] = timeStr.split(":").map(Number);
+            return (h * 60) + (m || 0);
+        }
+
+        function getActiveLinkIndex() {
+            const now = new Date();
+            const currentMinutes = (now.getHours() * 60) + now.getMinutes();
+
+            for (const slot of PROFILE_CONFIG.timeSchedule) {
+                const startMin = timeToMinutes(slot.start);
+                const endMin = timeToMinutes(slot.end);
+
+                if (startMin < endMin) {
+                    if (currentMinutes >= startMin && currentMinutes < endMin) {
+                        return slot.linkIndex;
+                    }
+                } else if (startMin > endMin) {
+                    if (currentMinutes >= startMin || currentMinutes < endMin) {
+                        return slot.linkIndex;
+                    }
+                }
+            }
+
+            return 0;
+        }
+
+        function resolveButtonUrl(btn) {
+            const activeIdx = getActiveLinkIndex();
+            if (Array.isArray(btn.links) && btn.links.length > 0) {
+                if (btn.links[activeIdx]) {
+                    return btn.links[activeIdx];
+                }
+                return btn.links[0];
+            }
+            return btn.url || "#";
+        }
+
         const buttonsContainer = document.getElementById("buttons-list");
 
-        PROFILE_CONFIG.buttons.forEach((btn) => {
-            const a = document.createElement("a");
-            a.href = btn.url;
-            a.target = "_blank"; 
-            a.rel = "noopener noreferrer";
-            a.className = "link-btn" + (btn.highlight ? " highlight" : "");
+        // --- पेज और बटन्स रेंडरिंग ---
+        function renderProfileView() {
+            document.getElementById("user-name").textContent = PROFILE_CONFIG.name;
+            document.getElementById("user-bio").textContent = PROFILE_CONFIG.bio;
 
-            const imgPath = PROFILE_CONFIG.imageFolder + btn.image;
+            document.getElementById("cover-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.coverPhoto;
+            document.getElementById("cover-link").href = PROFILE_CONFIG.coverUrl;
 
-            a.innerHTML = `
-                <div class="btn-left">
-                    <img src="${imgPath}" alt="${btn.title}" class="btn-thumb" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="btn-fallback-icon" style="display: none;">
-                        <i class="fas fa-fire"></i>
+            document.getElementById("dp-img").src = PROFILE_CONFIG.imageFolder + PROFILE_CONFIG.dpPhoto;
+            document.getElementById("dp-link").href = PROFILE_CONFIG.dpUrl;
+
+            buttonsContainer.innerHTML = "";
+            renderedButtons = [];
+
+            PROFILE_CONFIG.buttons.forEach((btn) => {
+                const a = document.createElement("a");
+                a.href = resolveButtonUrl(btn);
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = "link-btn" + (btn.highlight ? " highlight" : "");
+
+                a.addEventListener("click", () => {
+                    a.href = resolveButtonUrl(btn);
+                });
+
+                const imgPath = PROFILE_CONFIG.imageFolder + btn.image;
+
+                a.innerHTML = `
+                    <div class="btn-left">
+                        <img src="${imgPath}" alt="${btn.title}" class="btn-thumb" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="btn-fallback-icon" style="display: none;">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">${btn.title}</span>
+                            ${btn.subtitle ? `<span class="btn-subtitle">${btn.subtitle}</span>` : ''}
+                        </div>
                     </div>
-                    <div class="btn-text-group">
-                        <span class="btn-title">${btn.title}</span>
-                        ${btn.subtitle ? `<span class="btn-subtitle">${btn.subtitle}</span>` : ''}
+                    <div class="btn-arrow">
+                        <i class="fas fa-chevron-right"></i>
                     </div>
-                </div>
-                <div class="btn-arrow">
-                    <i class="fas fa-chevron-right"></i>
-                </div>
-            `;
+                `;
 
-            buttonsContainer.appendChild(a);
+                buttonsContainer.appendChild(a);
+                renderedButtons.push({
+                    config: btn,
+                    titleEl: a.querySelector(".btn-title"),
+                    subtitleEl: a.querySelector(".btn-subtitle")
+                });
+            });
+        }
+
+        // --- लैंग्वेज मेनू, सर्च और तेज़ पैरेलल अनुवाद ---
+        const langToggle = document.getElementById("vip-lang-toggle");
+        const langMenu = document.getElementById("vip-lang-menu");
+        const langSearch = document.getElementById("vip-lang-search");
+        const langList = document.getElementById("vip-lang-list");
+        const langLabel = document.getElementById("vip-current-lang-label");
+        const wrapperEl = document.getElementById("profile-wrapper");
+
+        function renderLanguageList(filterQuery = "") {
+            const q = filterQuery.trim().toLowerCase();
+            const matches = SUPPORTED_LANGUAGES.filter((l) => {
+                if (!q) return true;
+                return (
+                    l.name.toLowerCase().includes(q) ||
+                    l.code.toLowerCase().includes(q) ||
+                    l.short.toLowerCase().includes(q)
+                );
+            });
+
+            langList.innerHTML = "";
+            if (!matches.length) {
+                const empty = document.createElement("div");
+                empty.className = "vip-lang-empty";
+                empty.textContent = "No language found";
+                langList.appendChild(empty);
+                return;
+            }
+
+            matches.forEach((lang) => {
+                const opt = document.createElement("button");
+                opt.type = "button";
+                opt.className = "vip-lang-option" + (lang.code === currentLang ? " active" : "");
+                opt.setAttribute("role", "menuitem");
+                opt.innerHTML = `
+                    <span>${lang.name}</span>
+                    <i class="fas fa-check check-mark"></i>
+                `;
+                opt.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    applyLanguage(lang.code, true);
+                    langMenu.classList.remove("open");
+                    langToggle.setAttribute("aria-expanded", "false");
+                });
+                langList.appendChild(opt);
+            });
+        }
+
+        async function applyLanguage(langCode, saveChoice = false) {
+            const langObj = findLanguageMeta(langCode) || SUPPORTED_LANGUAGES[0];
+            currentLang = langObj.code;
+            if (saveChoice) {
+                localStorage.setItem("vip_selected_lang", currentLang);
+            }
+
+            const baseCode = currentLang.toLowerCase().split(/[-_]/)[0];
+            const isRtl = RTL_CODES.has(baseCode);
+
+            document.documentElement.lang = currentLang;
+            wrapperEl.setAttribute("dir", isRtl ? "rtl" : "ltr");
+            langLabel.textContent = langObj.short;
+            renderLanguageList(langSearch.value);
+
+            const customPack = (PROFILE_CONFIG.translations && PROFILE_CONFIG.translations[currentLang]) || {};
+
+            // सभी टेक्स्ट एक साथ पैरेलल अनुवाद करें ताकि समय बचे
+            const [bioText, footerText] = await Promise.all([
+                customPack.bio ? Promise.resolve(customPack.bio) : translateText(PROFILE_CONFIG.bio, currentLang),
+                customPack.footer ? Promise.resolve(customPack.footer) : translateText("18+ Adults Only • Private Access", currentLang)
+            ]);
+
+            document.getElementById("user-bio").textContent = bioText;
+            document.getElementById("footer-text").textContent = footerText;
+
+            await Promise.all(
+                renderedButtons.map(async (item) => {
+                    const [tTitle, tSub] = await Promise.all([
+                        translateText(item.config.title, currentLang),
+                        item.subtitleEl && item.config.subtitle
+                            ? translateText(item.config.subtitle, currentLang)
+                            : Promise.resolve(null)
+                    ]);
+                    item.titleEl.textContent = tTitle;
+                    if (item.subtitleEl && tSub !== null) {
+                        item.subtitleEl.textContent = tSub;
+                    }
+                })
+            );
+        }
+
+        langSearch.addEventListener("input", () => {
+            renderLanguageList(langSearch.value);
         });
+
+        langSearch.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+
+        langToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = langMenu.classList.toggle("open");
+            langToggle.setAttribute("aria-expanded", String(isOpen));
+            if (isOpen) {
+                renderLanguageList(langSearch.value);
+                setTimeout(() => langSearch.focus(), 40);
+            }
+        });
+
+        document.addEventListener("click", () => {
+            langMenu.classList.remove("open");
+            langToggle.setAttribute("aria-expanded", "false");
+        });
+
+        renderLanguageList("");
+
+        // --- config.json लोडर (एडमिन पैनल से अपडेट होने वाली सेटिंग्स पढ़ने के लिए) ---
+        async function loadRemoteConfigIfExists() {
+            try {
+                const res = await fetch("./config.json?t=" + Date.now());
+                if (res.ok) {
+                    const remoteCfg = await res.json();
+                    Object.assign(PROFILE_CONFIG, remoteCfg);
+                }
+            } catch (_) {}
+        }
+
+        // पेज शुरू होते ही config.json व तेज़ी से भाषा डिटेक्ट करके लागू करें
+        (async () => {
+            await loadRemoteConfigIfExists();
+            renderProfileView();
+            const detected = await detectUserLanguage();
+            await applyLanguage(detected, false);
+        })();
     </script>
 </body>
 </html>
