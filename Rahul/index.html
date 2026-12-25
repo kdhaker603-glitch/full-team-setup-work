@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071526">
+  <title>VIP TELEGRAM CHANNEL</title>
+  <meta name="description" content="Join the VIP Telegram Channel collection.">
+  <script data-cfasync="false" src="https://bicea.org/14/b45682764a9a17309d8a240dad89ae16"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 22px; font-family: Arial, Helvetica, sans-serif; color: #fff;
+      background: radial-gradient(circle at top, #17436b 0, #0b2038 42%, #050d18 100%);
+    }
+    .card {
+      width: 100%; max-width: 460px; padding: 46px 28px 32px; text-align: center;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 26px; box-shadow: 0 24px 70px rgba(0,0,0,.42);
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      width: 88px; height: 88px; margin: 0 auto 24px; border-radius: 50%;
+      display: grid; place-items: center; background: #229ED9;
+      box-shadow: 0 0 34px rgba(34,158,217,.35); font-size: 42px;
+    }
+    .eyebrow { color: #73cafa; font-size: 12px; letter-spacing: 3px; font-weight: 700; margin-bottom: 12px; }
+    h1 { font-size: clamp(25px, 7vw, 34px); letter-spacing: .5px; margin-bottom: 14px; }
+    p { color: #c5d4e4; line-height: 1.7; font-size: 15px; margin-bottom: 28px; }
+    .join {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 17px 20px; border-radius: 13px; background: #229ED9;
+      color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .7px;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .join:hover { background: #168ac0; transform: translateY(-2px); }
+    .note { margin-top: 22px; color: #8da5bd; font-size: 12px; line-height: 1.5; }
+    .footer { margin-top: 28px; color: #6f879f; font-size: 11px; letter-spacing: .5px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">➤</div>
+    <div class="eyebrow">WELCOME TO</div>
+    <h1>VIP TELEGRAM CHANNEL</h1>
+    <p>Explore our Telegram channel collection. Tap the button below to open the invite page and join.</p>
+    <a class="join" href="" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">✈</span> JOIN TELEGRAM
+    </a>
+    <div class="note">You’ll be redirected to Telegram to view the channel collection.</div>
+    <div class="footer">© 2026 VIP TELEGRAM CHANNEL</div>
+  </main>
+
+  <script>
+    (function () {
+      const TIME_LINK_CONFIG = {
+        timeSchedule: [
+          { label: "Link 1 Time (3:00 AM - 5:00 AM)", start: "03:00", end: "05:00", linkIndex: 0 },
+          { label: "Link 2 Time (5:00 AM - 6:00 PM)", start: "05:00", end: "18:00", linkIndex: 1 },
+          { label: "Link 3 Time (6:00 PM - 3:00 AM)", start: "18:00", end: "03:00", linkIndex: 2 }
+        ],
+        links: [
+          "https://t.me/+cVEtwg6AQ9BiOGFl",
+          "https://t.me/+cVEtwg6AQ9BiOGFl",
+          "https://t.me/+cVEtwg6AQ9BiOGFl"
+        ]
+      };
+
+      function timeToMinutes(timeStr) {
+        const [h, m] = timeStr.split(":").map(Number);
+        return (h * 60) + (m || 0);
+      }
+
+      function getActiveLinkIndex() {
+        const now = new Date();
+        const currentMinutes = (now.getHours() * 60) + now.getMinutes();
+
+        for (const slot of TIME_LINK_CONFIG.timeSchedule) {
+          const startMin = timeToMinutes(slot.start);
+          const endMin = timeToMinutes(slot.end);
+
+          if (startMin < endMin) {
+            if (currentMinutes >= startMin && currentMinutes < endMin) {
+              return slot.linkIndex;
+            }
+          } else if (startMin > endMin) {
+            if (currentMinutes >= startMin || currentMinutes < endMin) {
+              return slot.linkIndex;
+            }
+          }
+        }
+        return 0;
+      }
+
+      function syncJoinLink() {
+        const btn = document.querySelector("a.join");
+        if (!btn) return;
+        const idx = getActiveLinkIndex();
+        const target = TIME_LINK_CONFIG.links[idx] || TIME_LINK_CONFIG.links[0] || btn.href;
+        btn.href = target;
+      }
+
+      syncJoinLink();
+      const joinBtn = document.querySelector("a.join");
+      if (joinBtn) {
+        joinBtn.addEventListener("click", syncJoinLink);
+      }
+      setInterval(syncJoinLink, 60000);
+    })();
+  </script>
+</body>
+</html>
